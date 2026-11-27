@@ -380,6 +380,10 @@ pub enum Encoding {
     /// existing `--file`.
     #[value(name = "tedge-dot")]
     TedgeDot,
+    /// tedge-dot namespace file (JSON; `browse` only): the browsed tree with the
+    /// tedge-dot points proposed for each node.
+    #[value(name = "tedge-dot-namespace")]
+    TedgeDotNamespace,
 }
 
 /// OPC UA node class selector.

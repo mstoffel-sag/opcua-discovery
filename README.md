@@ -217,6 +217,38 @@ opcua-scan browse --tedge-dot-config opcua.toml --device plc-7 --tui --library a
   is required for an unprotected password. Server-certificate trust stays in opcua-scan's own
   PKI (`--pki-dir`).
 
+### Namespace files
+
+`--output tedge-dot-namespace` writes the scanned tree as a tedge-dot **namespace file**: JSON
+with the server's namespace table, the scan settings and every node, parents first, each with the
+points the library output above would write for it (or why it has none). tedge-dot's OT connectors
+plugin builds point libraries and device points from it in Cumulocity; the format is
+`doc/contract/schemas/namespace-file.schema.json` in tedge-dot (version 1).
+
+```bash
+# Scan plc-7's server with the gateway's settings and write the namespace file
+opcua-scan browse --tedge-dot-config /etc/tedge/plugins/ot/opcua.toml --device plc-7 \
+    --depth unlimited --include "Factory/**" --output tedge-dot-namespace --file plc-7.json
+```
+
+- **Nodes:** `id` and `parent` carry the namespace URI (`nsu=urn:acme;s=Line1`, plain for
+  namespace 0), so the tree does not depend on the server's index order. Each node has its browse
+  and display name, class, and for variables the data type, value rank, access levels,
+  historizing flag, unit (from `EngineeringUnits`) and whether it looks subscribable; `value`
+  only with `--preview-values`.
+- **Points:** `points` holds the point tables of the library output, with `ns=` ids in the file's
+  `namespaces` numbering and ids unique across the file; `skipped` says why a variable or method
+  has none. Properties of a variable (`EngineeringUnits`, `EURange`, ...) are metadata and get
+  no points.
+- **Scope:** without `--type` the file keeps Variables and Methods and the objects above them;
+  `--include`, `--exclude`, `--root`, `--depth` and `--max-children` work as for any browse. A
+  node whose children were not browsed has `truncated`: `depth`, `max_children` or `error`.
+- An empty result is an error and writes nothing; `--file` is replaced only once the file is
+  complete.
+- `--pki-dir` pointed at a populated PKI directory (own certificate, private key, trusted server
+  certificate) is only read: scans work with the directory read-only. An unknown server
+  certificate is still offered to `rejected/`, and `--trust-server` stores it in `trusted/`.
+
 ### Acquire a tedge-dot device's points
 
 The same point list drives `opcua-scan acquire`, so there is one list to maintain:
@@ -326,7 +358,7 @@ Globs use `/` as the path separator and support `*` (within a segment) and `**`
 | `--page-size <N>` | `200` | References requested per browse call. |
 | `--max-children <N>` | — | Cap children per branch; reports truncation. |
 | `--format <tree\|table\|json>` | `tree` | Human-readable display. |
-| `--output <json\|ndjson\|csv>` | — | Machine-readable export. |
+| `--output <json\|ndjson\|csv\|tedge-dot\|tedge-dot-namespace>` | — | Machine-readable export (`tedge-dot*`: `browse` only). |
 | `--file <FILE>` | stdout | Export destination. |
 | `--preview-values` | off | Read current values for matched variables. |
 | `--watch <DURATION>` | — | Repeat the scan periodically. |

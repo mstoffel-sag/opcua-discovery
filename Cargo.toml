@@ -1,6 +1,6 @@
 [package]
 name = "opcua-scan"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Production-grade CLI for efficiently scanning and discovering an OPC UA namespace."
@@ -53,6 +53,8 @@ tempfile = "3"
 rstest = "0.23"
 # Property-based testing for pure logic (filters, value conversion).
 proptest = "1"
+# Validates the namespace file against tedge-dot's vendored schemas.
+jsonschema = { version = "0.46", default-features = false }
 
 [profile.release]
 opt-level = "z"
