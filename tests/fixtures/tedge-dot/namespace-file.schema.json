@@ -175,14 +175,14 @@
         {
           "id": "nsu=urn:acme:line;s=Line1",
           "parent": "i=85",
-          "browse_name": "2:Line1",
+          "browse_name": "Line1",
           "display_name": "Line1",
           "node_class": "Object"
         },
         {
           "id": "nsu=urn:acme:line;s=Line1.Temperature",
           "parent": "nsu=urn:acme:line;s=Line1",
-          "browse_name": "2:Temperature",
+          "browse_name": "Temperature",
           "display_name": "Temperature",
           "node_class": "Variable",
           "datatype": "Double",
@@ -208,7 +208,7 @@
         {
           "id": "nsu=urn:acme:line;s=Line1.History",
           "parent": "nsu=urn:acme:line;s=Line1",
-          "browse_name": "2:History",
+          "browse_name": "History",
           "display_name": "History",
           "node_class": "Variable",
           "datatype": "Double",
