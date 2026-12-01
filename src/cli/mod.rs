@@ -194,6 +194,9 @@ pub struct ConnectionExtras {
     pub application_uri: Option<String>,
     /// Application instance certificate and its private key.
     pub certificate: Option<(PathBuf, PathBuf)>,
+    /// A tedge-dot PKI directory (OPC UA Part 12 layout) whose
+    /// `trusted/certs` lists the trusted servers; see [`crate::opcua::pki`].
+    pub tedge_dot_pki: Option<PathBuf>,
     /// The device's `type`, used as the point library type.
     pub device_type: Option<String>,
     /// Refuse (instead of warn about) a password that would travel

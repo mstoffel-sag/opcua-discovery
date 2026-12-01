@@ -214,8 +214,17 @@ opcua-scan browse --tedge-dot-config opcua.toml --device plc-7 --tui --library a
 - `[library] type` comes from `--library-type`, else the `--tedge-dot-config` device's `type`.
 - From the connector config only the connection is used, with tedge-dot's rules:
   `allow_deprecated_security` unlocks `Basic128Rsa15`/`Basic256`, and `allow_plaintext_password`
-  is required for an unprotected password. Server-certificate trust stays in opcua-scan's own
-  PKI (`--pki-dir`).
+  is required for an unprotected password.
+- **Certificates:** on a secured endpoint the scan presents the gateway's application
+  certificate (`<pki_dir>/own/certs/cert.der`) and trusts the servers the connector trusts: the
+  certificates in `<pki_dir>/trusted/certs` (tedge-dot's `pki_dir`, default
+  `/var/lib/tedge-dot/opcua/pki`). They are copied into a temporary PKI directory for the
+  session, so tedge-dot's directory is only read. Only pinned certificates count: a server
+  trusted through a CA in `trusted/certs` is not trusted by opcua-scan; trust its certificate
+  itself (`tedge-dot pki trust`). A `--pki-dir` naming another directory replaces this.
+- A server that refuses the session for a reason a retry does not fix (an untrusted certificate
+  on either side, a rejected user) fails the command at once with that reason, and an untrusted
+  server certificate is named with its thumbprint.
 
 ### Namespace files
 
@@ -248,6 +257,8 @@ opcua-scan browse --tedge-dot-config /etc/tedge/plugins/ot/opcua.toml --device p
 - `--pki-dir` pointed at a populated PKI directory (own certificate, private key, trusted server
   certificate) is only read: scans work with the directory read-only. An unknown server
   certificate is still offered to `rejected/`, and `--trust-server` stores it in `trusted/`.
+  With `--tedge-dot-config`, a `--pki-dir` equal to the connector's PKI directory is read the
+  tedge-dot way (see above) and never written.
 
 ### Acquire a tedge-dot device's points
 

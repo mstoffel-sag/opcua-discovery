@@ -41,6 +41,8 @@ anyhow = "1"
 humantime = "2"
 dirs = "5"
 rpassword = "7"
+# A private PKI directory for scans that use a tedge-dot PKI (opcua::pki).
+tempfile = "3"
 
 # Interactive TUI (used only when --tui is passed)
 ratatui = "0.28"
@@ -48,7 +50,6 @@ crossterm = { version = "0.28", features = ["event-stream"] }
 
 [dev-dependencies]
 async-opcua = { version = "0.18", default-features = false, features = ["client", "server"] }
-tempfile = "3"
 # Parametrized / table-driven tests for readable, low-duplication suites.
 rstest = "0.23"
 # Property-based testing for pure logic (filters, value conversion).
